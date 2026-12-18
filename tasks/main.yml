@@ -3,6 +3,7 @@
 # Pre-Flight check for valiable consistency
 - fail:
     msg: the variable "{{ item }}" should be defined.
+  no_log: true
   when: item == ''
   with_items:
     - "{{ tgt_vm_name }}"
@@ -36,6 +37,7 @@
 # Do Sysprep 
 - block:
   - name: do sysprep with vm shutdown
+    no_log: true
     win_shell: |
       $pwd = ConvertTo-SecureString -AsPlainText -Force "{{ vmwin_adminpassword }}"
       $cred = New-Object System.Management.Automation.PSCredential("{{ vmwin_adminuser }}",$pwd)
@@ -78,6 +80,7 @@
 
 # Get Network Adapter Index of VM with MAC
 - name: get network adapter index with mac
+  no_log: true
   win_shell: |
     $pwd = ConvertTo-SecureString -AsPlainText -Force "{{ vmwin_adminpassword }}"
     $cred = New-Object System.Management.Automation.PSCredential("{{ vmwin_adminuser }}",$pwd)
@@ -94,6 +97,7 @@
 
 # Set DHCP enabled first
 - name: set dhcp enabled to the interface
+  no_log: true
   win_shell: |
     $pwd = ConvertTo-SecureString -AsPlainText -Force "{{ vmwin_adminpassword }}"
     $cred = New-Object System.Management.Automation.PSCredential("{{ vmwin_adminuser }}",$pwd)
@@ -101,6 +105,7 @@
 
 # Set New IP Setting
 - name: set new IP setting
+  no_log: true
   win_shell: |
     $pwd = ConvertTo-SecureString -AsPlainText -Force "{{ vmwin_adminpassword }}"
     $cred = New-Object System.Management.Automation.PSCredential("{{ vmwin_adminuser }}",$pwd)
@@ -108,6 +113,7 @@
 
 # Set New DNS Setting
 - name: set new DNS Server setting
+  no_log: true
   win_shell: |
     $pwd = ConvertTo-SecureString -AsPlainText -Force "{{ vmwin_adminpassword }}"
     $cred = New-Object System.Management.Automation.PSCredential("{{ vmwin_adminuser }}",$pwd)
@@ -116,6 +122,7 @@
 
 # Change Computer Name
 - name: change computer name to target vm name
+  no_log: true
   win_shell: |
     $pwd = ConvertTo-SecureString -AsPlainText -Force "{{ vmwin_adminpassword }}"
     $cred = New-Object System.Management.Automation.PSCredential("{{ vmwin_adminuser }}",$pwd)
@@ -123,6 +130,7 @@
 
 # Join to AD domian
 - name: join to AD domain
+  no_log: true
   win_shell: |
     $pwd = ConvertTo-SecureString -AsPlainText -Force "{{ vmwin_adminpassword }}"
     $cred = New-Object System.Management.Automation.PSCredential("{{ vmwin_adminuser }}",$pwd)
@@ -131,6 +139,7 @@
 
 # Restart VM
 - name: restart vm
+  no_log: true
   win_shell: |
     $pwd = ConvertTo-SecureString -AsPlainText -Force "{{ vmwin_adminpassword }}"
     $cred = New-Object System.Management.Automation.PSCredential("{{ vmwin_adminuser }}",$pwd)
